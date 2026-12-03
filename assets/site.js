@@ -1,9 +1,10 @@
 /* Refuse to run inside another site's frame (clickjacking guard; GitHub Pages cannot send X-Frame-Options). */
 if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
 
-/* Book a call popup. Set CALLBACK_ENDPOINT to the address that should receive the lead (JSON POST). */
+/* Book a call popup. Leads go to our Google Apps Script web app (bookkeepingneo account), which adds a row to the
+   "Accountsneo - Callback leads" sheet and emails hello@accountsneo.com. Source: website/callback-leads.gs */
 (function () {
-  var CALLBACK_ENDPOINT = '';
+  var CALLBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyeaVyp3FSEj1su8VJLcORhuPDDtAfAPDSIJGIEKRnQze1mm5BE55HD03QJsmpDy_wySQ/exec';
   var dlg = document.getElementById('callback');
   var form = document.getElementById('cb-form');
   var err = document.getElementById('cb-err');
@@ -54,8 +55,9 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
     if (!CALLBACK_ENDPOINT) { done(); return; }
     btn.disabled = true; btn.textContent = 'Sending...';
     d.mobile = '+91' + d.mobile; d.page = location.origin + location.pathname; d.at = new Date().toISOString();
+    // text/plain keeps this a simple request (Apps Script cannot answer CORS preflights).
     fetch(CALLBACK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), credentials: 'omit', referrerPolicy: 'no-referrer' })
-      .then(function (r) { if (!r.ok) throw 0; done(); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; done(); }); })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Talk to a CA';
         err.textContent = 'That did not go through. Please try again, or call us directly.';
