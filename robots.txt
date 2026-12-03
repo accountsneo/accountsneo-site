@@ -1,0 +1,5 @@
+# Search engines and AI answer engines are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.accountsneo.com/sitemap.xml

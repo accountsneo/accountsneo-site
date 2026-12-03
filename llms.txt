@@ -1,0 +1,32 @@
+# Accountsneo
+
+> Accountsneo is an AI-first accounting company for Indian businesses. Tagline: Next Gen Accounting. Work is prepared by AI and reviewed by qualified CAs before it is filed or sent to the client.
+
+## What it does
+- Accounting and bookkeeping, closed every month
+- GST return filing (GSTR-1 and GSTR-3B)
+- Payroll: attendance, salary calculation, payslips, TDS, EPF, ESIC
+- MIS reports: monthly, quarterly, half-yearly, yearly
+- Income tax and TDS returns
+- GST and tax consultation
+- Virtual CFO Services: a dedicated, experienced Chartered Accountant for all CFO work, added to any plan at nominal charges
+
+## Prices (per month, plus 18% GST)
+- GST Only: Rs 499, turnover up to Rs 1 crore, one GST registration
+- Starter: Rs 3,499, turnover up to Rs 50 lakh
+- Essentials: Rs 7,499, turnover Rs 50 lakh to Rs 2 crore
+- Growth: Rs 12,499, turnover Rs 2 crore to Rs 10 crore
+- Scale: Rs 19,999, turnover Rs 10 crore to Rs 50 crore
+- Annual payment: 12 months for the price of 10
+- Every full plan includes the annual GST return (GSTR-9); GSTR-9C is charged separately
+- Free trial: 7 days of free bookkeeping on every plan; continue if you like it, stop with no questions asked
+
+## Pages
+- https://www.accountsneo.com/
+- https://www.accountsneo.com/pricing/
+- https://www.accountsneo.com/services/accounting-bookkeeping/
+- https://www.accountsneo.com/services/gst-return-filing/
+- https://www.accountsneo.com/who-we-serve/marketplace-sellers/
+- https://www.accountsneo.com/services/virtual-cfo/
+- https://www.accountsneo.com/privacy/
+- https://www.accountsneo.com/terms/
