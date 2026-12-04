@@ -47,7 +47,8 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
     if (bad) return;
 
     var btn = form.querySelector('button[type=submit]');
-    function done() {
+    function done(sent) {
+      if (sent && window.anTrack) anTrack('generate_lead', { form: 'callback', context: d.context || '', page: location.pathname });
       document.getElementById('cb-who').textContent = ', ' + d.name.split(' ')[0];
       formView.hidden = true; doneView.hidden = false; form.reset();
       btn.disabled = false; btn.textContent = 'Talk to a CA';
@@ -57,7 +58,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
     d.mobile = '+91' + d.mobile; d.page = location.origin + location.pathname; d.at = new Date().toISOString();
     // text/plain keeps this a simple request (Apps Script cannot answer CORS preflights).
     fetch(CALLBACK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), credentials: 'omit', referrerPolicy: 'no-referrer' })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; done(); }); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; done(true); }); })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Talk to a CA';
         err.textContent = 'That did not go through. Please try again, or call us directly.';
@@ -115,7 +116,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
 
 /* cookie notice: analytics load only after the visitor accepts */
 (function () {
-  var GA = '', CL = '', KEY = 'an-consent';
+  var GA = 'G-MHEJ6B88Y3', CL = '', KEY = 'an-consent';
   var bar = document.getElementById('ck');
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -142,6 +143,17 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
     if (v === 'yes') load(); else if (loaded) location.reload();
   });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-cookie-settings]')) show(); });
+  /* contact actions -> GA4 events (sent only after consent) */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('a, [data-callback]'); if (!t) return;
+    var where = (t.closest('header, footer, .hero, .closing, dialog, #mbar') || {}).id || (t.closest('footer') ? 'footer' : '');
+    var p = { page: location.pathname, place: where || t.className.split(' ')[0] || '' };
+    if (t.hasAttribute('data-callback')) { p.context = t.getAttribute('data-context') || ''; anTrack('callback_open', p); return; }
+    var h = t.getAttribute('href') || '';
+    if (h.indexOf('https://wa.me/') === 0) anTrack('whatsapp_click', p);
+    else if (h.indexOf('tel:') === 0) anTrack('call_click', p);
+    else if (h.indexOf('mailto:') === 0) anTrack('email_click', p);
+  });
 })();
 
 /* Motion sections start when they come on screen and pause when they leave. */
