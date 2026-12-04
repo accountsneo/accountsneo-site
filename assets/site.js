@@ -116,7 +116,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
 
 /* cookie notice: analytics load only after the visitor accepts */
 (function () {
-  var GA = 'G-MHEJ6B88Y3', CL = '', KEY = 'an-consent';
+  var GA = 'G-MHEJ6B88Y3', CL = 'znoz0qphlv', KEY = 'an-consent';
   var bar = document.getElementById('ck');
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
