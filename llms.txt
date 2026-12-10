@@ -1,6 +1,6 @@
 # Accountsneo
 
-> Accountsneo is an AI-first accounting company for Indian businesses. Tagline: Next Gen Accounting. Work is prepared by AI and reviewed by qualified CAs before it is filed or sent to the client.
+> Accountsneo is an AI-first accounting company for Indian businesses. Work is prepared by AI and reviewed by qualified CAs before it is filed or sent to the client.
 
 ## What it does
 - Accounting and bookkeeping, closed every month
@@ -9,7 +9,7 @@
 - MIS reports: monthly, quarterly, half-yearly, yearly
 - Income tax and TDS returns
 - GST and tax consultation
-- Virtual CFO Services: a dedicated, experienced Chartered Accountant for all CFO work, added to any plan at nominal charges
+- Virtual CFO Services: a dedicated, experienced Chartered Accountant for all CFO work, added to any plan for a fixed monthly fee, quoted after one call
 
 ## Prices (per month, plus 18% GST)
 - GST Only: Rs 499, turnover up to Rs 1 crore, one GST registration
@@ -26,6 +26,7 @@
 - https://www.accountsneo.com/pricing/
 - https://www.accountsneo.com/services/accounting-bookkeeping/
 - https://www.accountsneo.com/services/gst-return-filing/
+- https://www.accountsneo.com/services/mis-reports/
 - https://www.accountsneo.com/who-we-serve/marketplace-sellers/
 - https://www.accountsneo.com/services/virtual-cfo/
 - https://www.accountsneo.com/privacy/
