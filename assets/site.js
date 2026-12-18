@@ -131,6 +131,20 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
     }
     if (CL) {
       (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CL);
+      // Some Indian ISPs block www.clarity.ms (the tag host) at DNS. If the tag has not
+      // started Clarity within 3 seconds, start it the way the tag would, straight from
+      // scripts.clarity.ms, which is not blocked. The tag's own duplicate guard (clarity.t)
+      // stops a double start if it arrives later.
+      setTimeout(function () {
+        var w = window;
+        if (w.clarity.v || w.clarity.t) return;
+        w.clarity.t = true;
+        var s = document.createElement('script'); s.async = true; s.src = 'https://scripts.clarity.ms/0.8.78/clarity.js';
+        document.head.appendChild(s);
+        w.clarity('start', { projectId: CL, upload: 'https://l.clarity.ms/collect', expire: 365, cookies: ['_uetmsclkid', '_uetvid', '_clck'], track: true, content: true });
+        w.clarity.q.unshift(w.clarity.q.pop());
+        w.clarity('set', 'C_IS', '0');
+      }, 3000);
     }
   }
   window.anTrack = function (name, params) { if (loaded && window.gtag) gtag('event', name, params || {}); };
